@@ -1,52 +1,141 @@
-# 二次元换装小屋 Official (DressUpTV)
+# DressUpTV Official (二次元换装小屋)
 
-一款专为 Android TV 设计的二次元换装小游戏。纯遥控器 D-pad 操作，无需鼠标与触屏，打开即玩。
+A lightweight dress-up game built for Android TV. Full D-pad control, no mouse or touchscreen required.
 
-## 简介
+[中文](README_CN.md) · [English](README.md)
 
-- 固定 1920×1080 舞台，等比缩放适配各类电视屏幕
-- 6 大换装分类：发型 / 上衣 / 裙子 / 袜子 / 鞋子 / 配饰，共 67 套部件
-- 每类部件支持 8 色预设 + 自定义十六进制颜色（内置遥控器虚拟键盘）
-- 随机搭配、重置穿搭一键完成
-- 中英双语界面（自动跟随系统语言，也可在设置中手动切换）
-- 造型与颜色自动保存，下次打开自动恢复
-- 基于 Capacitor 6 + WebView，原生遥控器按键桥接，返回键带防误触退出确认
+## Screenshot
 
-## 操作说明
+![DressUpTV main screen](docs/screenshot.png)
 
-| 按键 | 作用 |
+Captured on a 1920×1080 Android TV (Android 9).
+
+## Features
+
+- Fixed 1920×1080 stage, proportionally scaled to any TV resolution
+- 6 categories — hair / top / skirt / socks / shoes / accessories — 67 parts in total
+- 8 color presets + custom hex color per category (built-in on-screen keypad)
+- Random outfit and reset outfit in one click
+- English / Chinese UI (follows system language, switchable in Settings)
+- Outfit and colors are saved automatically and restored on next launch
+- Capacitor 6 + WebView, native remote-key bridge, back-key exit confirmation
+
+## Controls
+
+| Key | Action |
 |---|---|
-| 方向键（上下左右） | 移动焦点 |
-| OK / 确认键 | 穿上选中款式 / 应用颜色 / 确认操作 |
-| 返回键 | 逐层关闭弹窗；主界面按返回弹出退出确认（默认焦点在「取消」，防误触） |
+| D-pad (up / down / left / right) | Move focus |
+| OK / Enter | Wear the selected part / apply color / confirm |
+| Back | Close the current dialog layer by layer; on the main screen it opens the exit confirmation, whose default focus is on "Cancel" |
 
-设置入口：右上角齿轮（款式网格首行最右格按 ↑ 或 → 可直接跳转到齿轮）。
+Settings entry: the gear button at the top-right corner. From the first row of the style grid, press ↑ or → on the right-most cell to jump to the gear.
 
-## 构建
+## Download
+
+Download the latest APK from GitHub Releases:
+https://github.com/wol-trash/DressUpTV/releases/latest
+
+v1.0.0 is the first public stable release. Earlier internal builds were never
+published, so no v0.x downloads exist.
+
+## Compatibility
+
+| Item | Value |
+|---|---|
+| Minimum OS | Android 5.1 (API 22); verified on Android 9 (API 28) TV |
+| ABI | armeabi-v7a (32-bit) |
+| Resolution | 1920×1080 reference, proportional scaling |
+| Input | TV remote D-pad / OK / Back |
+| Mouse | Not required |
+| Package | `com.mytv.dressup.official` |
+
+## Install
+
+### With an AI agent
+
+Paste this prompt to an agent that has ADB access to the TV:
+
+```
+Install this APK to my TV via ADB:
+1) adb connect <TV_IP>:5555
+2) adb devices  (confirm the state is "device")
+3) adb uninstall com.mytv.dressup.official   (only if the signature conflicts)
+4) adb install -r -t <APK path>
+5) adb shell am start -n com.mytv.dressup.official/.MainActivity
+   then verify the process is alive with: adb shell ps -A | grep mytv.dressup
+
+Show every command together with its raw output. Do not skip steps.
+Safety rule: never run pm disable-user or pm uninstall against system packages.
+```
+
+### Manual commands
 
 ```powershell
-npx cap sync android          # 必须在工程根目录执行
+adb connect <TV_IP>:5555
+adb devices                                  # expect: <TV_IP>:5555   device
+
+# Only if you get INSTALL_FAILED_UPDATE_INCOMPATIBLE (different signing key):
+adb uninstall com.mytv.dressup.official
+
+adb install -r -t DressUpTV_Official_v1.0.0_arm32.apk
+adb shell am start -n com.mytv.dressup.official/.MainActivity
+adb shell ps -A | grep mytv.dressup           # process should be listed
+```
+
+### Troubleshooting
+
+| Error | Cause | Fix |
+|---|---|---|
+| `cannot connect ... (10060)` | TV wireless debugging is off | TV: Settings → Developer options → enable network debugging |
+| `device is offline` | TV has not confirmed the authorization | Accept the "Allow USB debugging" dialog on the TV |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | Signature mismatch with the installed copy | Uninstall the old package first, then install |
+| `INSTALL_FAILED_NO_MATCHING_ABIS` | APK is not 32-bit | Use the arm32 APK from Releases |
+
+## Build
+
+Prerequisites:
+
+- Node.js 18+ (built and tested with 20.18.1)
+- JDK 17
+- Android SDK Platform 34 and Build-Tools 34.0.0
+- Gradle wrapper 8.2.1 (bundled in `android/`)
+
+```powershell
+npm ci                          # install Capacitor dependencies
+npx cap sync android            # must be run at the project root
 cd android
-.\gradlew.bat assembleDebug   # 需 JDK 17 + Android SDK
+.\gradlew.bat assembleDebug     # output: app/build/outputs/apk/debug/app-debug.apk
 ```
 
-产物：`android/app/build/outputs/apk/debug/app-debug.apk`（仅 armeabi-v7a，适配 32 位电视）。
+`assembleDebug` produces a debug-signed APK (`CN=Android Debug`), which is fine for
+local testing. The APK attached to a release is built from the same sources by the
+project author and signed with a local certificate that is **not** distributed with
+this repository. Updating an already installed copy therefore requires that same
+certificate; with a different key you must uninstall the old package first.
 
-## 安装
+## Known Issues
 
-```powershell
-adb connect <电视IP>:5555
-adb install -t DressUpTV_Official_v1.0.0_arm32.apk
-```
+- Cold start has to initialize the WebView, so a short blank/loading moment can appear before the first frame. No formal benchmark has been done.
+- Only an armeabi-v7a build is published. There is no separate 64-bit APK.
+- Mouse and touch input are intentionally unsupported; the UI is D-pad only.
 
-正式版包名为 `com.mytv.dressup.official`，与旧测试版 `com.mytv.dressup` 共存、互不影响。
+## Third-Party Assets
 
-## 联系作者
+All character parts, icons and audio assets were created by the project author
+and are covered by the same BSD 3-Clause license.
 
-- GitHub: wol-trash
-- Bilibili: AAA missiles批发
-- QQ 群: 1125893496
+- Character parts: hand-written inline SVG in `www/script.js` (procedural, no image files)
+- Launcher icons, TV banner and splash screens: created for this project
+- Fonts: system fonts only (`Microsoft YaHei` / `PingFang SC` fallback), no bundled font files
+- Audio: none
+- `www/assets/qq_qr.png`: QR code image of the author's own community group, shown on the in-app About page
 
-## 许可证
+## Feedback
 
-仅供学习交流使用。
+https://github.com/wol-trash/DressUpTV/issues
+
+## License
+
+This project is licensed under the BSD 3-Clause License. See LICENSE for details.
+BSD 3-Clause permits commercial use and redistribution, provided the copyright
+notice and license text are retained.
