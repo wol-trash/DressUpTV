@@ -121,11 +121,12 @@ certificate; with a different key you must uninstall the old package first.
 
 ## Third-Party Assets
 
-All character parts, icons and audio assets were created by the project author
-and are covered by the same BSD 3-Clause license.
+Asset attribution is being verified. Details will be published once confirmed.
+
+Current inventory:
 
 - Character parts: hand-written inline SVG in `www/script.js` (procedural, no image files)
-- Launcher icons, TV banner and splash screens: created for this project
+- App icon / TV banner / splash screens: 28 PNG files under `android/app/src/main/res/`
 - Fonts: system fonts only (`Microsoft YaHei` / `PingFang SC` fallback), no bundled font files
 - Audio: none
 - `www/assets/qq_qr.png`: QR code image of the author's own community group, shown on the in-app About page

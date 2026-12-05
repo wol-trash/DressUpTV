@@ -117,10 +117,12 @@ cd android
 
 ## 第三方素材声明
 
-所有人物部件、图标与音频素材均由本项目作者自制，与代码同受 BSD 3-Clause 许可证覆盖。
+素材来源正在核实中，确认后补充。
+
+当前清单：
 
 - 人物部件：`www/script.js` 中手写的内联 SVG（程序化绘制，无图片文件）
-- 应用图标、TV 横幅、启动图：为本项目制作
+- 应用图标 / TV 横幅 / 启动图：`android/app/src/main/res/` 下共 28 个 PNG
 - 字体：仅使用系统字体（`Microsoft YaHei` / `PingFang SC` 回退），未打包字体文件
 - 音频：无
 - `www/assets/qq_qr.png`：作者自建交流群的二维码图片，用于应用内「关于」页
