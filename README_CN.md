@@ -2,7 +2,7 @@
 
 一款专为 Android TV 设计的轻量换装小游戏。纯遥控器 D-pad 操作，无需鼠标与触屏。
 
-[中文](README_CN.md) · [English](README.md)
+**[中文](https://github.com/wol-trash/DressUpTV/blob/main/README_CN.md)** · **[English](https://github.com/wol-trash/DressUpTV/blob/main/README.md)**
 
 ## 游戏截图
 

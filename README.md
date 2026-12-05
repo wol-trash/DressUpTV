@@ -2,7 +2,7 @@
 
 A lightweight dress-up game built for Android TV. Full D-pad control, no mouse or touchscreen required.
 
-[中文](README_CN.md) · [English](README.md)
+**[中文](https://github.com/wol-trash/DressUpTV/blob/main/README_CN.md)** · **[English](https://github.com/wol-trash/DressUpTV/blob/main/README.md)**
 
 ## Screenshot
 
