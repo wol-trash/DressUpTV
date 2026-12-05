@@ -1,0 +1,435 @@
+/* 二次元换装小屋 TV版 v3.0 —— 配色对齐 HTML 原版 */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #1a1a2e;
+  overflow: hidden;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: #e0e0e0;
+  user-select: none;
+}
+
+/* ===== 固定 1920×1080 舞台，JS 等比缩放 ===== */
+#stage {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  transform-origin: center center;
+  display: flex;
+  gap: 28px;
+  padding: 32px 40px;
+}
+
+/* ===== 左侧人物预览 ===== */
+#preview {
+  flex: 0 0 640px;
+  background: #16213e;
+  border: 2px solid #2a2a4a;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 10px 6px;
+}
+#previewTitle {
+  font-size: 30px;
+  color: #f0c6d8;
+  letter-spacing: 4px;
+  margin-bottom: 6px;
+}
+#char {
+  flex: 1;
+  width: 100%;
+  max-height: 920px;
+}
+
+/* ===== 右侧面板 ===== */
+#panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.label {
+  font-size: 24px;
+  color: #f0c6d8;
+  padding-left: 4px;
+}
+.label span { font-size: 18px; color: #8a8aa8; }
+/* 标签主体（不再被 .label span 的小字号规则影响） */
+.label .lbl { font-size: 24px; color: #f0c6d8; }
+
+/* --- 分类 Tab --- */
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.tab {
+  padding: 14px 26px;
+  background: #23234a;
+  border: 2px solid #3a3a5e;
+  border-radius: 26px;
+  font-size: 24px;
+  color: #c0c0d8;
+  transition: transform .12s, background .12s, border-color .12s;
+}
+.tab.active {
+  background: #6a4a7a;
+  color: #fff;
+  border-color: #8a6a9a;
+}
+
+/* --- 款式网格（4列，可滚动） --- */
+#styles {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  background: #16213e;
+  border: 2px solid #2a2a4a;
+  border-radius: 16px;
+  padding: 16px;
+  overflow-y: auto;
+  align-content: start;
+}
+#styles::-webkit-scrollbar { width: 8px; }
+#styles::-webkit-scrollbar-thumb { background: #3a3a5e; border-radius: 4px; }
+
+.thumb {
+  background: #1e2a4a;
+  border: 3px solid #3a3a5e;
+  border-radius: 14px;
+  padding: 8px 6px 6px;
+  text-align: center;
+  transition: transform .12s, border-color .12s, background .12s;
+}
+.thumb svg {
+  width: 100%;
+  height: 168px;
+  display: block;
+}
+.thumb .tname {
+  font-size: 19px;
+  color: #b0b0c8;
+  margin-top: 4px;
+  line-height: 1.25;
+}
+.thumb.none {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 228px;
+  font-size: 22px;
+  color: #b0b0c8;
+}
+.thumb.selected {
+  border-color: #f0c6d8;
+  background: #2a2a4a;
+}
+.thumb.selected .tname { color: #f0c6d8; }
+
+/* --- 颜色行：圆形色块 --- */
+#palette {
+  align-items: center;
+  padding: 6px 4px 2px;
+}
+.swatch {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 3px solid #3a3a5e;
+  transition: transform .12s, border-color .12s, box-shadow .12s;
+}
+.btn-custom {
+  padding: 14px 28px;
+  background: #23234a;
+  border: 2px solid #3a3a5e;
+  border-radius: 26px;
+  font-size: 24px;
+  color: #c0c0d8;
+  transition: transform .12s, background .12s, border-color .12s;
+}
+
+/* ===== 焦点高亮（放大 + 紫色发光，不用 !important，保住色块本色） ===== */
+.tab.focused, .thumb.focused, .btn-custom.focused, .mbtn.focused, #hexRow.focused {
+  border-color: #c084fc;
+  box-shadow: 0 0 0 3px rgba(192, 132, 252, .45), 0 0 26px rgba(192, 132, 252, .55);
+  transform: scale(1.07);
+  background: #6a4a7a;
+  color: #fff;
+  position: relative;
+  z-index: 5;
+}
+.thumb.focused { transform: scale(1.06); }
+.thumb.focused .tname { color: #fff; }
+.swatch.focused {
+  border-color: #c084fc;
+  box-shadow: 0 0 0 4px rgba(192, 132, 252, .45), 0 0 26px rgba(192, 132, 252, .6);
+  transform: scale(1.18);
+  position: relative;
+  z-index: 5;
+}
+
+/* ===== 弹窗 ===== */
+#modal {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: rgba(10, 10, 22, .72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+}
+#modal.hidden { display: none; }
+#modalBox {
+  /* 绝对居中：不依赖父级 flex（部分 TV 老 WebView 上 flex 居中不稳），按卡片自身尺寸负偏移 */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1152px;      /* 约屏幕宽 60%（1920×0.6） */
+  min-height: 432px;  /* 约屏幕高 40%（1080×0.4） */
+  background: #16213e;
+  border: 2px solid #6a4a7a;
+  border-radius: 20px;
+  padding: 36px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+#modalTitle { font-size: 34px; color: #f0c6d8; }
+#hexRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #23234a;
+  border: 3px solid #3a3a5e;
+  border-radius: 14px;
+  padding: 16px 22px;
+}
+#hashLabel { font-size: 40px; color: #c0c0d8; }
+#hexInput {
+  flex: 1;
+  background: #1e2a4a;
+  border: 1px solid #3a3a5e;
+  border-radius: 10px;
+  color: #e0e0e0;
+  font-size: 42px;
+  padding: 12px 18px;
+  letter-spacing: 6px;
+  font-family: inherit;
+  outline: none;
+}
+#previewSwatch {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  border: 2px solid #3a3a5e;
+  background: #000;
+}
+#keys {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.mbtn {
+  background: #23234a;
+  border: 2px solid #3a3a5e;
+  border-radius: 14px;
+  padding: 18px 0;
+  text-align: center;
+  font-size: 32px;
+  color: #c0c0d8;
+  transition: transform .12s, background .12s, border-color .12s;
+}
+#actions { justify-content: center; }
+#actions .mbtn { padding: 16px 48px; }
+#err { min-height: 30px; font-size: 22px; text-align: center; }
+
+/* ===== 退出确认弹窗 ===== */
+#exitModal {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: rgba(10, 10, 22, .78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 120;
+}
+#exitModal.hidden { display: none; }
+#exitBox {
+  width: 640px;
+  background: #16213e;
+  border: 2px solid #6a4a7a;
+  border-radius: 20px;
+  padding: 30px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+#exitTitle { font-size: 32px; color: #f0c6d8; letter-spacing: 2px; }
+#exitText { font-size: 22px; color: #b0b0c8; text-align: center; line-height: 1.5; }
+#exitActions { gap: 28px; }
+#exitActions .mbtn {
+  padding: 14px 40px;
+  font-size: 26px;
+}
+/* 焦点按钮高亮（与虚拟键盘 .mbtn.focused 一致） */
+#exitCancel.focused, #exitOk.focused {
+  border-color: #c084fc;
+  box-shadow: 0 0 0 3px rgba(192, 132, 252, .45), 0 0 26px rgba(192, 132, 252, .55);
+  transform: scale(1.07);
+  background: #6a4a7a;
+  color: #fff;
+}
+
+/* ===== 右上角设置齿轮 =====
+ * 绝对定位于 #stage 右上角；z-index 30 高于焦点控件(5)，低于所有弹窗(99/110/120)，
+ * 因此只在普通界面可见，弹窗打开时被遮罩覆盖。
+ * 位置与右侧面板“分类”标签行纵向重叠但横向远离 Tab 区（Tab 最右约 1430px，齿轮起始 1804px），
+ * 不遮挡任何可交互元素。 */
+#gearBtn {
+  position: absolute;
+  top: 26px;
+  right: 38px;
+  width: 78px; height: 78px;
+  border-radius: 50%;
+  background: #23234a;
+  border: 2px solid #3a3a5e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  line-height: 1;
+  color: #c0c0d8;
+  z-index: 30;
+  transition: transform .12s, background .12s, border-color .12s, box-shadow .12s;
+}
+#gearBtn.focused {
+  border-color: #c084fc;
+  box-shadow: 0 0 0 3px rgba(192, 132, 252, .45), 0 0 26px rgba(192, 132, 252, .55);
+  background: #6a4a7a;
+  color: #fff;
+  transform: scale(1.12);
+}
+/* 齿轮左侧提示文字：纯提示，不可交互、不可获得焦点 */
+#gearLabel {
+  position: absolute;
+  top: 26px;
+  right: 130px;
+  height: 78px;
+  line-height: 78px;
+  font-size: 26px;
+  letter-spacing: 3px;
+  color: #8a8aa8;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* ===== 弹窗呼出动画（轻量 transform/opacity，WebView 可走 GPU 合成） ===== */
+@keyframes tvFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tvPopIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.94); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+#settingsModal { animation: tvFadeIn .14s ease-out; }
+#settingsBox { animation: tvPopIn .18s cubic-bezier(.22, .9, .3, 1); }
+
+/* ===== 设置弹窗（语言 + 关于） ===== */
+#settingsModal {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: rgba(10, 10, 22, .78);
+  z-index: 110;
+}
+#settingsModal.hidden { display: none; }
+#settingsBox {
+  /* 与自定义颜色弹窗一致：绝对居中，不依赖父级 flex */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1040px;
+  background: #16213e;
+  border: 2px solid #6a4a7a;
+  border-radius: 24px;
+  padding: 46px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  align-items: center;
+}
+#settingsTitle { font-size: 38px; color: #f0c6d8; letter-spacing: 3px; }
+#settingsLabel { font-size: 27px; color: #f0c6d8; letter-spacing: 1px; }
+#settingsLabel2 { font-size: 27px; color: #f0c6d8; letter-spacing: 1px; }
+#langList { gap: 24px; justify-content: center; }
+#langList .mbtn { padding: 18px 40px; font-size: 28px; min-width: 220px; text-align: center; }
+/* 当前选中项：静态高亮（浅粉描边），与焦点框（紫光）区分开 */
+#langList .mbtn.selected {
+  border-color: #f0c6d8;
+  background: #2a2a4a;
+  color: #f0c6d8;
+}
+/* 语言 / 其他设置 两块之间的分隔线 */
+.settingsDivider { width: 100%; height: 1px; background: #2f2f55; }
+/* 其他设置：三枚按钮一行，等宽居中，绝不挤压 */
+#actionList { gap: 26px; justify-content: center; }
+#actionList .mbtn { padding: 18px 34px; font-size: 26px; min-width: 230px; text-align: center; }
+/* ===== 关于（纯文本，不可聚焦） ===== */
+#settingsAbout {
+  width: 100%;
+  margin-top: 4px;
+  padding-top: 22px;
+  border-top: 1px solid #2f2f55;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.aboutTitle { font-size: 28px; color: #f0c6d8; text-align: center; letter-spacing: 2px; }
+.aboutRow { display: flex; justify-content: space-between; align-items: center; font-size: 24px; padding: 0 12px; }
+.aboutKey { color: #8a8aa8; letter-spacing: 1px; }
+/* 英文文案（如 "(Coming soon)"）不换行，保证右对齐一列整齐 */
+.aboutVal { color: #e8e8f5; white-space: nowrap; }
+/* QQ 群二维码：限 130px 居中（预留电视过扫描余量），绝不撑破弹窗 */
+.aboutQr { text-align: center; margin-top: 6px; }
+.aboutQr img {
+  max-width: 130px;
+  max-height: 130px;
+  border-radius: 12px;
+  border: 2px solid #2f2f55;
+}
+#settingsActions .mbtn { padding: 16px 64px; font-size: 26px; }
+
+/* ===== 操作说明弹窗（纯文本 + 一个按钮，叠在设置弹窗之上） ===== */
+#helpModal {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: rgba(10, 10, 22, .82);
+  z-index: 130;
+}
+#helpModal.hidden { display: none; }
+#helpBox {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 760px;
+  background: #16213e;
+  border: 2px solid #6a4a7a;
+  border-radius: 22px;
+  padding: 46px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: center;
+}
+#helpTitle { font-size: 34px; color: #f0c6d8; letter-spacing: 2px; }
+#helpText { font-size: 26px; color: #e8e8f5; text-align: center; line-height: 1.7; }
+#helpActions { justify-content: center; }
+#helpActions .mbtn { padding: 16px 60px; font-size: 26px; }
+
+/* 英文文案普遍比中文长，略微收紧字号，避免卡片内换行溢出 */
+body.lang-en #previewTitle { font-size: 24px; letter-spacing: 2px; }
+body.lang-en .tab { padding: 14px 20px; font-size: 22px; }
+body.lang-en .thumb .tname { font-size: 16px; line-height: 1.2; }
+body.lang-en .btn-custom { font-size: 22px; padding: 14px 22px; }

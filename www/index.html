@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>二次元换装小屋 TV版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- ===== 左侧：SVG 人物预览 ===== -->
+  <div id="preview">
+    <div id="previewTitle" data-i18n="preview.title">✦ 二次元换装小屋 ✦</div>
+    <!-- 图层（底→顶）：身体皮肤 → 袜子 → 鞋子 → 裙子 → 上衣 → 头发 → 配饰 -->
+    <svg id="char" viewBox="0 0 300 520" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fde8e0"/>
+          <stop offset="100%" stop-color="#f5d8cc"/>
+        </linearGradient>
+      </defs>
+      <g id="L-body"></g>
+      <g id="L-socks"></g>
+      <g id="L-shoes"></g>
+      <g id="L-skirt"></g>
+      <g id="L-top"></g>
+      <g id="L-hair"></g>
+      <g id="L-acc"></g>
+    </svg>
+  </div>
+
+  <!-- ===== 右侧：操作面板 ===== -->
+  <div id="panel">
+    <div class="label" data-i18n="label.category">分类</div>
+    <div id="tabs" class="row"></div>
+
+    <div class="label"><span class="lbl" data-i18n="label.style">款式</span> <span id="styleHint" data-i18n="label.styleHint">（方向键移动 · 确认键穿上）</span></div>
+    <div id="styles"></div>
+
+    <div class="label"><span class="lbl" data-i18n="label.color">颜色 · 当前分类：</span><span id="palTarget">发型</span></div>
+    <div id="palette" class="row"></div>
+  </div>
+
+  <!-- ===== 右上角设置齿轮（遥控器焦点可从款式网格右上角跳入） ===== -->
+  <div id="gearLabel" data-i18n="gear.label">设置</div>
+  <div id="gearBtn" class="gear" title="设置 / Settings">⚙</div>
+
+  <!-- ===== 自定义颜色弹窗 ===== -->
+  <div id="modal" class="hidden">
+    <div id="modalBox">
+      <div id="modalTitle" data-i18n="modal.title">自定义颜色</div>
+      <div id="hexRow">
+        <span id="hashLabel">#</span>
+        <input id="hexInput" type="text" maxlength="7" spellcheck="false" autocomplete="off" placeholder="FF00AA">
+        <div id="previewSwatch"></div>
+      </div>
+      <div id="keys"></div>
+      <div id="actions" class="row"></div>
+      <div id="err"></div>
+    </div>
+  </div>
+
+  <!-- ===== 设置弹窗（语言设置 + 其他设置 + 关于） ===== -->
+  <div id="settingsModal" class="hidden">
+    <div id="settingsBox">
+      <div id="settingsTitle" data-i18n="settings.title">设置</div>
+
+      <div id="settingsLabel" class="label" data-i18n="settings.language">语言设置</div>
+      <div id="langList" class="row"></div>
+
+      <div class="settingsDivider"></div>
+
+      <div id="settingsLabel2" class="label" data-i18n="settings.other">其他设置</div>
+      <div id="actionList" class="row"></div>
+
+      <div id="settingsAbout">
+        <div class="aboutTitle" data-i18n="settings.about">关于</div>
+        <div class="aboutRow"><span class="aboutKey" data-i18n="settings.version">版本</span><span class="aboutVal">v1.0.0</span></div>
+        <div class="aboutRow"><span class="aboutKey">GitHub</span><span class="aboutVal">wol-trash</span></div>
+        <div class="aboutRow"><span class="aboutKey" data-i18n="settings.qq">QQ 群</span><span class="aboutVal" data-i18n="settings.qqValue">1125893496</span></div>
+        <div class="aboutQr"><img src="assets/qq_qr.png" alt="QQ 群二维码"></div>
+      </div>
+
+      <div id="settingsActions" class="row">
+        <div id="settingsClose" class="mbtn" data-i18n="settings.close">关闭</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 操作说明小提示框（纯文本，仅一个「知道了」按钮） ===== -->
+  <div id="helpModal" class="hidden">
+    <div id="helpBox">
+      <div id="helpTitle" data-i18n="help.title">操作说明</div>
+      <div id="helpText" data-i18n="help.text">方向键移动焦点，OK键确认，返回键取消/返回</div>
+      <div id="helpActions" class="row">
+        <div id="helpClose" class="mbtn" data-i18n="help.close">知道了</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 退出确认弹窗（拦截遥控器返回键后弹出，默认焦点在「取消」） ===== -->
+  <div id="exitModal" class="hidden">
+    <div id="exitBox">
+      <div id="exitTitle" data-i18n="exit.title">确认退出</div>
+      <div id="exitText" data-i18n-html="exit.text">确定要退出「二次元换装小屋 TV版」吗？<br>当前造型与颜色会自动保存，下次打开即恢复。</div>
+      <div id="exitActions" class="row">
+        <div id="exitCancel" class="mbtn" data-i18n="exit.cancel">取消</div>
+        <div id="exitOk" class="mbtn" data-i18n="exit.ok">确认退出</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="i18n.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

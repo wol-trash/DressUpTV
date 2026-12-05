@@ -1,0 +1,11 @@
+{
+  "appId": "com.mytv.dressup.official",
+  "appName": "DressUpTV Official",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
