@@ -1,4 +1,4 @@
-# DressUpTV Official (二次元换装小屋)
+# DressUpTV Official (Anime Dress-Up House)
 
 A lightweight dress-up game built for Android TV. Full D-pad control, no mouse or touchscreen required.
 
