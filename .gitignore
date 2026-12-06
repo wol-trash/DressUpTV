@@ -16,3 +16,6 @@ Thumbs.db
 
 # Local AI workspace notes (never publish)
 .trae/
+
+# Community QR code: bundled locally only, never publish
+www/assets/qq_qr.png

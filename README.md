@@ -2,7 +2,7 @@
 
 A lightweight dress-up game built for Android TV. Full D-pad control, no mouse or touchscreen required.
 
-**[中文](https://github.com/wol-trash/DressUpTV/blob/main/README_CN.md)** · **[English](https://github.com/wol-trash/DressUpTV/blob/main/README.md)**
+**[中文](README_CN.md)** · **[English](README.md)**
 
 ## Screenshot
 
@@ -128,7 +128,7 @@ and are covered by the same BSD 3-Clause license.
 - App icon, TV banner and splash screens: all derived from a screenshot of this app, produced by the project author
 - Fonts: system fonts only (`Microsoft YaHei` / `PingFang SC` fallback), no bundled font files
 - Audio: none
-- `www/assets/qq_qr.png`: QR code image of the author's own community group, shown on the in-app About page
+- The community QR code shown on the in-app About page is bundled locally at build time and is **not** distributed in this repository
 
 ## Feedback
 
