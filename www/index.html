@@ -12,7 +12,9 @@
   <!-- ===== 左侧：SVG 人物预览 ===== -->
   <div id="preview">
     <div id="previewTitle" data-i18n="preview.title">✦ 二次元换装小屋 ✦</div>
-    <!-- 图层（底→顶）：身体皮肤 → 袜子 → 鞋子 → 裙子 → 上衣 → 头发 → 配饰 -->
+    <!-- 图层（底→顶）：身体皮肤 → 袜子 → 鞋子 → 裙子 → 上衣 → 头发 → 配饰
+         每层外套一个 P-* 容器，只承担「焦点视差位移」（JS 写内联 transform）；
+         内层 L-* 保留自己的轻摆动动画，两者互不打架。 -->
     <svg id="char" viewBox="0 0 300 520" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
@@ -20,13 +22,13 @@
           <stop offset="100%" stop-color="#f5d8cc"/>
         </linearGradient>
       </defs>
-      <g id="L-body"></g>
-      <g id="L-socks"></g>
-      <g id="L-shoes"></g>
-      <g id="L-skirt"></g>
-      <g id="L-top"></g>
-      <g id="L-hair"></g>
-      <g id="L-acc"></g>
+      <g id="P-body"><g id="L-body"></g></g>
+      <g id="P-socks"><g id="L-socks"></g></g>
+      <g id="P-shoes"><g id="L-shoes"></g></g>
+      <g id="P-skirt"><g id="L-skirt"></g></g>
+      <g id="P-top"><g id="L-top"></g></g>
+      <g id="P-hair"><g id="L-hair"></g></g>
+      <g id="P-acc"><g id="L-acc"></g></g>
     </svg>
   </div>
 
@@ -76,7 +78,7 @@
 
       <div id="settingsAbout">
         <div class="aboutTitle" data-i18n="settings.about">关于</div>
-        <div class="aboutRow"><span class="aboutKey" data-i18n="settings.version">版本</span><span class="aboutVal">v1.0.0</span></div>
+        <div class="aboutRow"><span class="aboutKey" data-i18n="settings.version">版本</span><span class="aboutVal">v1.1.0</span></div>
         <div class="aboutRow"><span class="aboutKey">GitHub</span><span class="aboutVal">wol-trash</span></div>
         <div class="aboutRow"><span class="aboutKey" data-i18n="settings.qq">QQ 群</span><span class="aboutVal" data-i18n="settings.qqValue">1125893496</span></div>
         <div class="aboutQr"><img src="assets/qq_qr.png" alt="QQ 群二维码"></div>

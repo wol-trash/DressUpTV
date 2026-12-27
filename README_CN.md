@@ -13,7 +13,9 @@
 ## 功能特性
 
 - 固定 1920×1080 舞台，等比缩放适配各类电视分辨率
-- 6 大换装分类：发型 / 上衣 / 裙子 / 袜子 / 鞋子 / 配饰，共 67 套部件
+- 6 大换装分类：发型 / 上衣 / 裙子 / 袜子 / 鞋子 / 配饰，共 96 套部件
+- 配饰支持**多件叠加**：帽子、猫耳、眼罩可同时佩戴，再按一次确认键摘下
+- 伪 3D 动效：呼吸起伏、定时眨眼、发丝与裙摆轻摆，切换焦点时各图层按远近产生视差（纯 CSS transform，无逐帧 JS）
 - 每类部件支持 8 色预设 + 自定义十六进制颜色（内置遥控器虚拟键盘）
 - 随机搭配、重置穿搭一键完成
 - 中英双语界面（自动跟随系统语言，也可在设置中手动切换）
@@ -36,6 +38,7 @@
 https://github.com/wol-trash/DressUpTV/releases/latest
 
 v1.0.0 是首个公开发布的稳定版本。此前均为内部构建、从未发布，因此没有 v0.x 的下载。
+v1.1.0 新增配饰叠加与伪 3D 动效，部件总数提升到 96 套。
 
 ## 设备兼容性
 
@@ -75,7 +78,7 @@ adb devices                                  # 应显示 <电视IP>:5555   devic
 # 仅在报 INSTALL_FAILED_UPDATE_INCOMPATIBLE（签名不一致）时执行：
 adb uninstall com.mytv.dressup.official
 
-adb install -r -t DressUpTV_Official_v1.0.0_arm32.apk
+adb install -r -t DressUpTV_Official_v1.1.0_arm32.apk
 adb shell am start -n com.mytv.dressup.official/.MainActivity
 adb shell ps -A | grep mytv.dressup           # 能看到进程即为正常
 ```

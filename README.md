@@ -13,7 +13,9 @@ Captured on a 1920×1080 Android TV (Android 9).
 ## Features
 
 - Fixed 1920×1080 stage, proportionally scaled to any TV resolution
-- 6 categories — hair / top / skirt / socks / shoes / accessories — 67 parts in total
+- 6 categories — hair / top / skirt / socks / shoes / accessories — 96 parts in total
+- Accessories can be **stacked**: hats, cat ears and eye patches at the same time; press OK again to take one off
+- Pseudo-3D motion: breathing, periodic blinking, gentle hair and skirt sway, plus layer parallax when focus moves (pure CSS transforms, no per-frame JS)
 - 8 color presets + custom hex color per category (built-in on-screen keypad)
 - Random outfit and reset outfit in one click
 - English / Chinese UI (follows system language, switchable in Settings)
@@ -37,6 +39,7 @@ https://github.com/wol-trash/DressUpTV/releases/latest
 
 v1.0.0 is the first public stable release. Earlier internal builds were never
 published, so no v0.x downloads exist.
+v1.1.0 adds stackable accessories and pseudo-3D motion, raising the part count to 96.
 
 ## Compatibility
 

@@ -1,6 +1,7 @@
-/* 二次元换装小屋 TV版 v3.0
- * 全量同步 HTML 原版 SVG 数据：发型10 / 上衣12 / 裙子13 / 袜子7 / 鞋子9 / 配饰16
- * 纯 D-pad 焦点引擎（动态网格）+ 主色染色引擎 + 十六进制虚拟键盘 */
+/* 二次元换装小屋 TV版 v3.2
+ * 全量同步 HTML 原版 SVG 数据：发型14 / 上衣19 / 裙子20 / 袜子10 / 鞋子13 / 配饰20
+ * 纯 D-pad 焦点引擎（动态网格）+ 主色染色引擎 + 十六进制虚拟键盘
+ * 性能策略：缩略图按「分类+语言」缓存 DOM，选中只切 class；人物按图层增量渲染 */
 
 function $(id) { return document.getElementById(id); }
 
@@ -16,11 +17,13 @@ var BODY_SVG = '<path class="skin" d="M128 118 Q150 128 172 118 L172 140 Q150 15
 + '<ellipse cx="150" cy="85" rx="42" ry="48" fill="url(#skinGrad)"/>'
 + '<ellipse class="skin" cx="109" cy="88" rx="6" ry="9" fill="#f5d8cc"/>'
 + '<ellipse class="skin" cx="191" cy="88" rx="6" ry="9" fill="#f5d8cc"/>'
++ '<g class="eyes">'
 + '<ellipse class="eye-white" cx="135" cy="90" rx="10" ry="12" fill="#ffffff"/>'
 + '<ellipse cx="135" cy="90" rx="8" ry="11" fill="#2a2a3a"/>'
 + '<ellipse class="eye-white" cx="165" cy="90" rx="10" ry="12" fill="#ffffff"/>'
 + '<ellipse cx="165" cy="90" rx="8" ry="11" fill="#2a2a3a"/>'
 + '<circle cx="137" cy="86" r="2.6" fill="#fff"/><circle cx="167" cy="86" r="2.6" fill="#fff"/>'
++ '</g>'
 + '<path d="M126 75 Q135 72 144 75" stroke="#5a4a4a" stroke-width="2" fill="none" stroke-linecap="round"/>'
 + '<path d="M156 75 Q165 72 174 75" stroke="#5a4a4a" stroke-width="2" fill="none" stroke-linecap="round"/>'
 + '<circle cx="150" cy="100" r="1.5" fill="#d8b8ac" opacity="0.6"/>'
@@ -105,7 +108,37 @@ var hairs=[
 +'<path d="M108 82 Q108 50 150 46 Q192 50 192 82 Q176 70 150 70 Q124 70 108 82 Z" fill="#6a4e38"/>'
 +'<path d="M112 80 Q130 70 150 70 Q170 70 188 80 Q172 90 150 88 Q128 90 112 80 Z" fill="#5a4030"/>'
 +'<path d="M108 84 Q104 110 112 132 Q120 120 118 96 Z" fill="#6a4e38"/>'
-+'<path d="M192 84 Q196 110 188 132 Q180 120 182 96 Z" fill="#6a4e38"/>'}
++'<path d="M192 84 Q196 110 188 132 Q180 120 182 96 Z" fill="#6a4e38"/>'},
+{id:11,name:'天蓝双丸子头',svg:'<circle cx="106" cy="54" r="19" fill="#8ec8f0"/><circle cx="194" cy="54" r="19" fill="#8ec8f0"/>'
++'<circle cx="106" cy="54" r="12" fill="#a8d8f8"/><circle cx="194" cy="54" r="12" fill="#a8d8f8"/>'
++'<path d="M108 82 Q108 42 150 38 Q192 42 192 82 Q186 68 172 62 Q150 56 128 62 Q114 68 108 82 Z" fill="#8ec8f0"/>'
++'<path d="M112 80 Q124 66 138 64 Q130 78 124 90 Q116 86 112 80 Z" fill="#7ab8e0"/>'
++'<path d="M138 64 Q150 60 162 64 Q156 78 148 86 Q142 78 138 70 Z" fill="#98d0f4"/>'
++'<path d="M162 64 Q176 66 188 80 Q182 86 174 88 Q168 76 162 70 Z" fill="#7ab8e0"/>'
++'<path d="M108 84 Q102 106 108 126 Q114 130 118 126 Q114 110 116 96 Z" fill="#7ab8e0"/>'
++'<path d="M192 84 Q198 106 192 126 Q186 130 182 126 Q186 110 184 96 Z" fill="#7ab8e0"/>'},
+{id:12,name:'亚麻色齐肩短发',svg:'<path d="M106 82 Q100 116 106 146 Q112 158 122 156 Q116 140 116 118 Q116 100 120 84 Z" fill="#c8a878"/>'
++'<path d="M194 82 Q200 116 194 146 Q188 158 178 156 Q184 140 184 118 Q184 100 180 84 Z" fill="#c8a878"/>'
++'<path d="M108 82 Q108 44 150 40 Q192 44 192 82 Q190 112 180 132 Q165 146 150 146 Q135 146 120 132 Q110 112 108 82 Z" fill="#d8b888"/>'
++'<path d="M124 138 Q138 148 150 148 Q162 148 176 138 Q168 132 150 132 Q132 132 124 138 Z" fill="#c0a070"/>'
++'<path d="M112 80 Q122 66 136 64 Q130 78 124 90 Q116 86 112 80 Z" fill="#c8a878"/>'
++'<path d="M136 64 Q150 60 164 64 Q158 80 150 86 Q142 80 136 64 Z" fill="#d8b888"/>'
++'<path d="M164 64 Q178 66 188 80 Q182 86 176 90 Q170 78 164 64 Z" fill="#c8a878"/>'},
+{id:13,name:'紫灰公主切',svg:'<path d="M106 80 Q100 118 106 152 Q114 164 124 160 Q116 138 116 112 Q118 92 122 82 Z" fill="#a89ac8"/>'
++'<path d="M194 80 Q200 118 194 152 Q186 164 176 160 Q184 138 184 112 Q182 92 178 82 Z" fill="#a89ac8"/>'
++'<path d="M108 80 Q108 42 150 38 Q192 42 192 80 Q190 110 180 128 Q165 140 150 140 Q135 140 120 128 Q110 110 108 80 Z" fill="#b8aad4"/>'
++'<path d="M112 74 Q132 64 150 64 Q168 64 188 74 L188 84 Q168 78 150 78 Q132 78 112 84 Z" fill="#9a8cba"/>'
++'<path d="M124 136 Q138 144 150 144 Q162 144 176 136 Q168 130 150 130 Q132 130 124 136 Z" fill="#a89ac8"/>'},
+{id:14,name:'橙棕双麻花辫',svg:'<path d="M108 82 Q104 110 110 132 Q116 142 126 140 Q120 124 120 104 Q120 92 122 82 Z" fill="#c86a2a"/>'
++'<path d="M192 82 Q196 110 190 132 Q184 142 174 140 Q180 124 180 104 Q180 92 178 82 Z" fill="#c86a2a"/>'
++'<path d="M108 82 Q108 42 150 38 Q192 42 192 82 Q188 70 174 64 Q150 58 126 64 Q112 70 108 82 Z" fill="#d87a34"/>'
++'<path d="M112 80 Q124 66 138 64 Q130 78 124 90 Q116 86 112 80 Z" fill="#c86a2a"/>'
++'<path d="M138 64 Q150 60 162 64 Q156 78 148 86 Q142 78 138 70 Z" fill="#d87a34"/>'
++'<path d="M162 64 Q176 66 188 80 Q182 86 174 88 Q168 76 162 70 Z" fill="#c86a2a"/>'
++'<g fill="#c86a2a"><ellipse cx="112" cy="152" rx="9" ry="8"/><ellipse cx="104" cy="166" rx="8" ry="7"/><ellipse cx="114" cy="180" rx="8" ry="7"/><ellipse cx="104" cy="194" rx="7" ry="6"/></g>'
++'<g fill="#c86a2a"><ellipse cx="188" cy="152" rx="9" ry="8"/><ellipse cx="196" cy="166" rx="8" ry="7"/><ellipse cx="186" cy="180" rx="8" ry="7"/><ellipse cx="196" cy="194" rx="7" ry="6"/></g>'
++'<path d="M106 202 Q112 208 118 202" stroke="#a84e1a" stroke-width="3" fill="none"/>'
++'<path d="M182 202 Q188 208 194 202" stroke="#a84e1a" stroke-width="3" fill="none"/>'}
 ];
 
 /* ================= 上衣（共12套） ================= */
@@ -200,7 +233,56 @@ var tops=[
 +'<path d="M150 150 L186 142 Q188 180 186 256 L150 256 Z" fill="#d0407a"/>'
 +'<path d="M118 150 Q100 160 98 186 L114 188 Z" fill="#1a1a30"/>'
 +'<path d="M182 150 Q200 160 202 186 L186 188 Z" fill="#d0407a"/>'
-+'<circle cx="150" cy="178" r="4" fill="#f0e0a0"/>'}
++'<circle cx="150" cy="178" r="4" fill="#f0e0a0"/>'},
+{id:13,name:'白色荷叶边衬衫',svg:'<path d="M112 140 Q108 168 108 210 L108 262 Q108 272 118 274 L182 274 Q192 272 192 262 L192 210 Q192 168 188 140 Q175 148 150 150 Q125 148 112 140 Z" fill="#f8f8fa"/>'
++'<path d="M128 138 Q150 158 172 138 Q166 152 150 162 Q134 152 128 138 Z" fill="#fff" stroke="#d8d8e0" stroke-width="1"/>'
++'<path d="M112 144 Q94 152 92 176 Q96 188 108 186 Q112 168 116 154 Z" fill="#f8f8fa"/>'
++'<path d="M92 182 Q96 192 102 186 Q106 194 112 186 L110 178 Q104 184 98 178 Q94 184 92 182 Z" fill="#fff" stroke="#d8d8e0" stroke-width="0.8"/>'
++'<path d="M188 144 Q206 152 208 176 Q204 188 192 186 Q188 168 184 154 Z" fill="#f8f8fa"/>'
++'<path d="M208 182 Q204 192 198 186 Q194 194 188 186 L190 178 Q196 184 202 178 Q206 184 208 182 Z" fill="#fff" stroke="#d8d8e0" stroke-width="0.8"/>'
++'<circle cx="150" cy="180" r="2" fill="#d8d8e0"/><circle cx="150" cy="200" r="2" fill="#d8d8e0"/>'
++'<circle cx="150" cy="220" r="2" fill="#d8d8e0"/><circle cx="150" cy="240" r="2" fill="#d8d8e0"/>'},
+{id:14,name:'紫罗兰针织背心',svg:'<path d="M126 146 Q136 154 150 156 Q164 154 174 146 L186 148 Q190 180 190 214 L190 268 Q190 276 180 278 L120 278 Q110 276 110 268 L110 214 Q110 180 114 148 Z" fill="#8a6ab8"/>'
++'<path d="M126 146 Q150 168 174 146 Q166 140 150 140 Q134 140 126 146 Z" fill="#7a5aa8"/>'
++'<path d="M150 166 L150 276" stroke="#76569f" stroke-width="1.5"/>'
++'<g stroke="#7a5aa8" stroke-width="1" opacity="0.7"><path d="M118 190 L182 190"/><path d="M116 220 L184 220"/><path d="M114 250 L186 250"/></g>'
++'<circle cx="150" cy="186" r="1.8" fill="#b89ad8"/><circle cx="150" cy="206" r="1.8" fill="#b89ad8"/>'
++'<circle cx="150" cy="226" r="1.8" fill="#b89ad8"/><circle cx="150" cy="246" r="1.8" fill="#b89ad8"/><circle cx="150" cy="266" r="1.8" fill="#b89ad8"/>'},
+{id:15,name:'黑色机车夹克',svg:'<path d="M112 140 Q108 168 108 210 L108 262 Q108 274 118 276 L182 276 Q192 274 192 262 L192 210 Q192 168 188 140 Q175 148 150 150 Q125 148 112 140 Z" fill="#1c1c26"/>'
++'<path d="M128 136 L150 164 L136 174 L114 148 Z" fill="#2a2a38"/>'
++'<path d="M172 136 L150 164 L164 174 L186 148 Z" fill="#2a2a38"/>'
++'<path d="M150 164 L150 276" stroke="#8a8a9a" stroke-width="2"/>'
++'<path d="M112 146 Q94 160 92 196 Q96 214 108 216 L114 172 Z" fill="#1c1c26"/>'
++'<path d="M188 146 Q206 160 208 196 Q204 214 192 216 L186 172 Z" fill="#1c1c26"/>'
++'<rect x="108" y="250" width="84" height="10" fill="#33333f"/>'
++'<circle cx="126" cy="200" r="2" fill="#8a8a9a"/><circle cx="126" cy="228" r="2" fill="#8a8a9a"/>'},
+{id:16,name:'酒红丝绒方领',svg:'<path d="M112 142 Q108 168 108 210 L108 264 Q108 274 118 276 L182 276 Q192 274 192 264 L192 210 Q192 168 188 142 Q176 150 150 152 Q124 150 112 142 Z" fill="#7a1e34"/>'
++'<path d="M129 144 L150 152 L171 144 L171 170 L150 178 L129 170 Z" fill="#f5d8cc"/>'
++'<path d="M112 146 Q96 154 94 178 Q98 190 110 188 Q112 168 116 156 Z" fill="#8e2a42"/>'
++'<path d="M188 146 Q204 154 206 178 Q202 190 190 188 Q188 168 184 156 Z" fill="#8e2a42"/>'
++'<circle cx="150" cy="192" r="2.4" fill="#e8c060"/><circle cx="150" cy="214" r="2.4" fill="#e8c060"/>'
++'<circle cx="150" cy="236" r="2.4" fill="#e8c060"/><circle cx="150" cy="258" r="2.4" fill="#e8c060"/>'
++'<g stroke="#962a42" stroke-width="1.2" opacity="0.6"><path d="M118 180 L118 268"/><path d="M182 180 L182 268"/></g>'},
+{id:17,name:'薄荷绿针织Polo',svg:'<path d="M112 142 Q108 168 108 210 L108 266 Q108 274 118 276 L182 276 Q192 274 192 266 L192 210 Q192 168 188 142 Q176 150 150 152 Q124 150 112 142 Z" fill="#8fd6b4"/>'
++'<path d="M132 140 L150 158 L168 140 L168 150 L150 168 L132 150 Z" fill="#a8e4c8"/>'
++'<path d="M150 158 L150 200" stroke="#6ab894" stroke-width="2"/>'
++'<circle cx="150" cy="170" r="2" fill="#5aa884"/><circle cx="150" cy="186" r="2" fill="#5aa884"/>'
++'<rect x="108" y="262" width="84" height="12" rx="3" fill="#7ac8a4"/>'
++'<path d="M112 146 Q98 156 96 180 Q100 190 110 186 Q112 168 116 156 Z" fill="#8fd6b4"/>'
++'<path d="M188 146 Q202 156 204 180 Q200 190 190 186 Q188 168 184 156 Z" fill="#8fd6b4"/>'
++'<rect x="96" y="182" width="16" height="8" rx="2" fill="#7ac8a4"/><rect x="188" y="182" width="16" height="8" rx="2" fill="#7ac8a4"/>'},
+{id:18,name:'亮黄羽绒马甲',svg:'<path d="M120 148 Q118 176 120 214 L120 244 Q126 252 136 254 L164 254 Q174 252 180 244 L180 214 Q182 176 180 148 Q166 156 150 157 Q134 156 120 148 Z" fill="#f0c832"/>'
++'<g stroke="#d8ae18" stroke-width="1.6"><path d="M122 176 L178 176"/><path d="M120 200 L180 200"/><path d="M120 226 L180 226"/></g>'
++'<path d="M150 158 L150 252" stroke="#d8ae18" stroke-width="1.6"/>'
++'<path d="M120 148 Q126 138 136 140 L150 158 L142 166 Q128 158 120 148 Z" fill="#e0b820"/>'
++'<path d="M180 148 Q174 138 164 140 L150 158 L158 166 Q172 158 180 148 Z" fill="#e0b820"/>'
++'<path d="M120 244 L180 244" stroke="#c89c10" stroke-width="3"/>'},
+{id:19,name:'黑白条纹长袖T',svg:'<path d="M112 142 Q108 168 108 210 L108 264 Q108 274 118 276 L182 276 Q192 274 192 264 L192 210 Q192 168 188 142 Q176 150 150 152 Q124 150 112 142 Z" fill="#f4f4f8"/>'
++'<g fill="#1e1e28"><rect x="108" y="158" width="84" height="12"/><rect x="108" y="186" width="84" height="12"/><rect x="108" y="214" width="84" height="12"/><rect x="108" y="242" width="84" height="12"/></g>'
++'<path d="M112 146 Q96 156 93 200 Q92 232 100 250 L112 246 Q110 216 112 184 Q114 162 118 152 Z" fill="#f4f4f8"/>'
++'<path d="M188 146 Q204 156 207 200 Q208 232 200 250 L188 246 Q190 216 188 184 Q186 162 182 152 Z" fill="#f4f4f8"/>'
++'<g fill="#1e1e28"><rect x="94" y="174" width="20" height="10"/><rect x="93" y="200" width="20" height="10"/><rect x="94" y="226" width="20" height="10"/>'
++'<rect x="186" y="174" width="20" height="10"/><rect x="187" y="200" width="20" height="10"/><rect x="186" y="226" width="20" height="10"/></g>'}
 ];
 
 /* ================= 裙子（共13套） ================= */
@@ -280,7 +362,44 @@ var skirts=[
 +'<circle cx="150" cy="120" r="4" fill="#e8e0f0"/>'},
 {id:13,name:'蓬松大摆裙',svg:'<rect x="112" y="266" width="76" height="9" rx="2" fill="#7a5a9a"/>'
 +'<path d="M112 272 Q84 332 78 422 Q112 434 150 434 Q188 434 222 422 Q216 332 188 272 Z" fill="#9a7aba"/>'
-+'<path d="M112 272 Q100 340 94 420 M150 274 L150 432 M188 272 Q200 340 206 420" stroke="#8a6aaa" stroke-width="1.5" fill="none"/>'}
++'<path d="M112 272 Q100 340 94 420 M150 274 L150 432 M188 272 Q200 340 206 420" stroke="#8a6aaa" stroke-width="1.5" fill="none"/>'},
+{id:14,name:'牛仔A字短裙',svg:'<rect x="114" y="264" width="72" height="10" fill="#2e4a72"/>'
++'<path d="M114 272 L104 344 Q104 352 114 352 L186 352 Q196 352 196 344 L186 272 Z" fill="#4a6a9a"/>'
++'<path d="M150 274 L150 350" stroke="#3a5a84" stroke-width="1.4"/>'
++'<path d="M120 276 L118 304" stroke="#8ab0d8" stroke-width="1" stroke-dasharray="3 3"/>'
++'<path d="M180 276 L182 304" stroke="#8ab0d8" stroke-width="1" stroke-dasharray="3 3"/>'
++'<path d="M104 344 L196 344" stroke="#2e4a72" stroke-width="2"/>'
++'<circle cx="150" cy="272" r="2.4" fill="#d8c070"/>'},
+{id:15,name:'粉色蓬蓬纱裙',svg:'<rect x="116" y="264" width="68" height="8" rx="3" fill="#f0a8c4"/>'
++'<path d="M116 270 Q92 300 86 346 Q112 360 150 360 Q188 360 214 346 Q208 300 184 270 Z" fill="#f8c0d8" opacity="0.95"/>'
++'<path d="M92 330 Q120 344 150 344 Q180 344 208 330 Q206 344 202 350 Q178 362 150 362 Q122 362 98 350 Q94 344 92 330 Z" fill="#fce0ec"/>'
++'<path d="M104 300 Q128 312 150 312 Q172 312 196 300" stroke="#f4b0cc" stroke-width="1.5" fill="none"/>'},
+{id:16,name:'格纹百褶长裙',svg:'<rect x="112" y="264" width="76" height="10" fill="#8a3a4a"/>'
++'<path d="M112 272 L100 432 Q100 440 110 440 L190 440 Q200 440 200 432 L188 272 Z" fill="#c05a6a"/>'
++'<g stroke="#a84858" stroke-width="1" opacity="0.8"><path d="M120 276 L110 436"/><path d="M135 276 L130 436"/><path d="M150 276 L150 436"/><path d="M165 276 L170 436"/><path d="M180 276 L190 436"/></g>'
++'<g stroke="#e8b8c0" stroke-width="1" opacity="0.7"><path d="M102 320 L198 320"/><path d="M98 370 L202 370"/><path d="M96 415 L204 415"/></g>'},
+{id:17,name:'黑色皮质A字短裙',svg:'<rect x="114" y="264" width="72" height="9" fill="#0e0e14"/>'
++'<path d="M114 272 L106 330 Q106 338 116 340 L184 340 Q194 338 194 330 L186 272 Z" fill="#1e1e28"/>'
++'<path d="M150 274 L150 338" stroke="#3a3a4a" stroke-width="1.4"/>'
++'<path d="M120 276 L118 320" stroke="#4a4a5c" stroke-width="1" opacity="0.7"/>'
++'<path d="M180 276 L182 320" stroke="#4a4a5c" stroke-width="1" opacity="0.7"/>'
++'<circle cx="150" cy="276" r="2" fill="#8a8a9a"/>'},
+{id:18,name:'白色网球百褶裙',svg:'<rect x="114" y="264" width="72" height="8" fill="#e4e4ec"/>'
++'<path d="M114 270 L104 332 Q104 340 114 340 L186 340 Q196 340 196 332 L186 270 Z" fill="#f8f8fc"/>'
++'<g stroke="#e0e0e8" stroke-width="1.3"><path d="M122 272 L116 338"/><path d="M134 272 L130 338"/><path d="M146 272 L146 338"/>'
++'<path d="M158 272 L158 338"/><path d="M170 272 L174 338"/><path d="M182 272 L188 338"/></g>'
++'<path d="M106 288 L194 288" stroke="#7ab8e0" stroke-width="3"/>'},
+{id:19,name:'鹅黄渐变长裙',svg:'<rect x="112" y="264" width="76" height="9" fill="#e8d48a"/>'
++'<path d="M112 272 L102 430 Q102 438 112 438 L188 438 Q198 438 198 430 L188 272 Z" fill="#f8e8b0"/>'
++'<path d="M103 350 L197 350 L196 430 Q196 438 188 438 L112 438 Q104 438 104 430 Z" fill="#f4dc94" opacity="0.85"/>'
++'<path d="M102 398 L198 398 L198 430 Q198 438 188 438 L112 438 Q104 438 102 430 Z" fill="#e8c878" opacity="0.85"/>'
++'<path d="M112 272 L188 272" stroke="#d8bc70" stroke-width="1.5"/>'},
+{id:20,name:'粉色蛋糕裙',svg:'<rect x="114" y="264" width="72" height="8" fill="#f0a0bc"/>'
++'<path d="M114 270 L100 316 Q112 328 150 328 Q188 328 200 316 L186 270 Z" fill="#f8b8d0"/>'
++'<path d="M100 314 L92 362 Q114 378 150 378 Q186 378 208 362 L200 314 Q188 326 150 326 Q112 326 100 314 Z" fill="#fcc8dc"/>'
++'<path d="M92 360 L84 410 Q114 426 150 426 Q186 426 216 410 L208 360 Q186 376 150 376 Q114 376 92 360 Z" fill="#fdd8e8"/>'
++'<g stroke="#f4a8c4" stroke-width="1.2" opacity="0.8"><path d="M104 318 Q126 330 150 330 Q174 330 196 318"/>'
++'<path d="M96 364 Q124 380 150 380 Q176 380 204 364"/><path d="M88 412 Q122 428 150 428 Q178 428 212 412"/></g>'}
 ];
 
 /* 连身款（覆盖上半身）：穿着时强制隐藏上衣图层，避免上衣盖住裙身造成穿模
@@ -314,7 +433,26 @@ var socks=[
 {id:7,name:'黑色条纹中筒袜',svg:'<path d="M118 380 Q115 420 116 460 Q117 472 120 474 L138 474 Q140 440 142 380 Z" fill="#1a1a22"/>'
 +'<path d="M182 380 Q185 420 184 460 Q183 472 180 474 L162 474 Q160 440 158 380 Z" fill="#1a1a22"/>'
 +'<rect x="116" y="400" width="26" height="4" fill="#f0f0f4"/><rect x="116" y="410" width="26" height="4" fill="#f0f0f4"/>'
-+'<rect x="158" y="400" width="26" height="4" fill="#f0f0f4"/><rect x="158" y="410" width="26" height="4" fill="#f0f0f4"/>'}
++'<rect x="158" y="400" width="26" height="4" fill="#f0f0f4"/><rect x="158" y="410" width="26" height="4" fill="#f0f0f4"/>'},
+{id:8,name:'粉色过膝袜',svg:'<path d="M120 300 Q116 360 115 420 Q114 460 118 472 L138 472 Q140 440 142 380 Q144 330 144 300 Z" fill="#f8b8d0"/>'
++'<path d="M180 300 Q184 360 185 420 Q186 460 182 472 L162 472 Q160 440 158 380 Q156 330 156 300 Z" fill="#f8b8d0"/>'
++'<path d="M120 300 Q132 306 144 300" stroke="#f0a0c0" stroke-width="3" fill="none"/>'
++'<path d="M156 300 Q168 306 180 300" stroke="#f0a0c0" stroke-width="3" fill="none"/>'
++'<circle cx="128" cy="318" r="2.4" fill="#fce4ee"/><circle cx="171" cy="318" r="2.4" fill="#fce4ee"/>'},
+{id:9,name:'酒红过膝长袜',svg:'<path d="M120 300 Q116 360 115 420 Q114 460 118 472 L138 472 Q140 440 142 380 Q144 330 144 300 Z" fill="#8a2a3a"/>'
++'<path d="M180 300 Q184 360 185 420 Q186 460 182 472 L162 472 Q160 440 158 380 Q156 330 156 300 Z" fill="#8a2a3a"/>'
++'<path d="M120 300 Q132 306 144 300" stroke="#6a1a2a" stroke-width="3" fill="none"/>'
++'<path d="M156 300 Q168 306 180 300" stroke="#6a1a2a" stroke-width="3" fill="none"/>'
++'<g stroke="#a83a4a" stroke-width="1" opacity="0.8"><path d="M122 340 L140 340"/><path d="M124 360 L140 360"/><path d="M160 340 L178 340"/><path d="M160 360 L176 360"/></g>'},
+{id:10,name:'黑色蕾丝吊带袜',svg:'<rect x="118" y="290" width="64" height="8" rx="3" fill="#1a1a22"/>'
++'<path d="M124 298 L124 328" stroke="#1a1a22" stroke-width="2.4"/>'
++'<path d="M140 298 L140 328" stroke="#1a1a22" stroke-width="2.4"/>'
++'<path d="M160 298 L160 328" stroke="#1a1a22" stroke-width="2.4"/>'
++'<path d="M176 298 L176 328" stroke="#1a1a22" stroke-width="2.4"/>'
++'<path d="M120 328 Q116 380 115 420 Q114 460 118 472 L138 472 Q140 440 142 380 Q144 342 144 328 Z" fill="#1a1a22"/>'
++'<path d="M180 328 Q184 380 185 420 Q186 460 182 472 L162 472 Q160 440 158 380 Q156 342 156 328 Z" fill="#1a1a22"/>'
++'<path d="M120 328 Q132 338 144 328 L144 338 Q132 348 120 338 Z" fill="#2e2e40"/>'
++'<path d="M156 328 Q168 338 180 328 L180 338 Q168 348 156 338 Z" fill="#2e2e40"/>'}
 ];
 
 /* ================= 鞋子（共9套） ================= */
@@ -352,7 +490,33 @@ var shoes=[
 {id:9,name:'洞洞鞋',svg:'<path d="M108 480 Q106 496 114 502 L142 502 Q148 502 148 490 L146 478 Z" fill="#7ac8e0"/>'
 +'<circle cx="120" cy="488" r="2" fill="#5aa8c0"/><circle cx="130" cy="486" r="2" fill="#5aa8c0"/><circle cx="138" cy="490" r="2" fill="#5aa8c0"/>'
 +'<path d="M192 480 Q194 496 186 502 L158 502 Q152 502 152 490 L154 478 Z" fill="#7ac8e0"/>'
-+'<circle cx="180" cy="488" r="2" fill="#5aa8c0"/><circle cx="170" cy="486" r="2" fill="#5aa8c0"/><circle cx="162" cy="490" r="2" fill="#5aa8c0"/>'}
++'<circle cx="180" cy="488" r="2" fill="#5aa8c0"/><circle cx="170" cy="486" r="2" fill="#5aa8c0"/><circle cx="162" cy="490" r="2" fill="#5aa8c0"/>'},
+{id:10,name:'白色长筒靴',svg:'<path d="M118 404 L114 470 Q108 480 108 490 Q108 498 116 500 L140 500 Q146 500 146 492 L144 470 L142 404 Z" fill="#f4f4f8"/>'
++'<path d="M118 404 L142 404 L142 412 L118 412 Z" fill="#e0e0e8"/>'
++'<path d="M182 404 L186 470 Q192 480 192 490 Q192 498 184 500 L160 500 Q154 500 154 492 L156 470 L158 404 Z" fill="#f4f4f8"/>'
++'<path d="M158 404 L182 404 L182 412 L158 412 Z" fill="#e0e0e8"/>'
++'<path d="M108 496 L146 496 L146 504 L110 504 Z" fill="#d8d8e0"/>'
++'<path d="M192 496 L154 496 L154 504 L190 504 Z" fill="#d8d8e0"/>'},
+{id:11,name:'金色高跟鞋',svg:'<path d="M112 472 Q108 480 108 490 Q108 498 116 500 L140 500 Q146 500 146 492 L144 474 Z" fill="#e8c060"/>'
++'<path d="M138 498 L136 514 L144 514 L144 498 Z" fill="#c8a040"/>'
++'<path d="M120 476 Q130 472 140 476" stroke="#f8e090" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
++'<path d="M188 472 Q192 480 192 490 Q192 498 184 500 L160 500 Q154 500 154 492 L156 474 Z" fill="#e8c060"/>'
++'<path d="M162 498 L164 514 L156 514 L156 498 Z" fill="#c8a040"/>'
++'<path d="M180 476 Q170 472 160 476" stroke="#f8e090" stroke-width="2.5" fill="none" stroke-linecap="round"/>'},
+{id:12,name:'黑色牛津鞋',svg:'<path d="M112 472 Q108 480 108 490 Q108 498 116 500 L140 500 Q146 500 146 492 L144 474 Z" fill="#12121a"/>'
++'<path d="M118 478 L138 478" stroke="#3a3a4a" stroke-width="2"/>'
++'<path d="M120 484 L136 484" stroke="#3a3a4a" stroke-width="1.6"/>'
++'<path d="M108 496 L146 496 L146 504 L110 504 Z" fill="#0a0a10"/>'
++'<path d="M188 472 Q192 480 192 490 Q192 498 184 500 L160 500 Q154 500 154 492 L156 474 Z" fill="#12121a"/>'
++'<path d="M162 478 L182 478" stroke="#3a3a4a" stroke-width="2"/>'
++'<path d="M164 484 L180 484" stroke="#3a3a4a" stroke-width="1.6"/>'
++'<path d="M192 496 L154 496 L154 504 L190 504 Z" fill="#0a0a10"/>'},
+{id:13,name:'棕色雪地靴',svg:'<path d="M118 418 L116 470 Q108 480 108 490 Q108 498 116 500 L140 500 Q146 500 146 492 L145 470 L144 418 Z" fill="#a0703c"/>'
++'<path d="M118 412 Q118 404 132 404 L144 412 L144 424 L118 424 Z" fill="#e8d8c0"/>'
++'<path d="M108 496 L146 496 L146 504 L110 504 Z" fill="#5a3c1c"/>'
++'<path d="M182 418 L184 470 Q192 480 192 490 Q192 498 184 500 L160 500 Q154 500 154 492 L155 470 L156 418 Z" fill="#a0703c"/>'
++'<path d="M182 412 Q182 404 168 404 L156 412 L156 424 L182 424 Z" fill="#e8d8c0"/>'
++'<path d="M192 496 L154 496 L154 504 L190 504 Z" fill="#5a3c1c"/>'}
 ];
 
 /* ================= 配饰（共16件，可卸下） ================= */
@@ -425,7 +589,26 @@ var accessories=[
 +'<path d="M104 86 Q96 88 90 92 M196 86 Q204 88 210 92" stroke="#1a1a22" stroke-width="3" fill="none"/>'},
 {id:16,name:'细框眼镜',svg:'<circle cx="135" cy="91" r="13" fill="rgba(255,255,255,0.06)" stroke="#14141c" stroke-width="2"/>'
 +'<circle cx="165" cy="91" r="13" fill="rgba(255,255,255,0.06)" stroke="#14141c" stroke-width="2"/>'
-+'<path d="M148 91 L152 91 M122 88 Q112 86 106 90 M178 88 Q188 86 194 90" stroke="#14141c" stroke-width="2" fill="none"/>'}
++'<path d="M148 91 L152 91 M122 88 Q112 86 106 90 M178 88 Q188 86 194 90" stroke="#14141c" stroke-width="2" fill="none"/>'},
+{id:17,name:'金色小皇冠',svg:'<g transform="translate(150,30)">'
++'<path d="M-28 18 L-32 -8 L-16 6 L0 -16 L16 6 L32 -8 L28 18 Z" fill="#f0d060" stroke="#d0a840" stroke-width="1.5" stroke-linejoin="round"/>'
++'<circle cx="0" cy="-20" r="4" fill="#f8e890"/><circle cx="-32" cy="-11" r="3.2" fill="#f8e890"/><circle cx="32" cy="-11" r="3.2" fill="#f8e890"/>'
++'<circle cx="0" cy="6" r="3" fill="#e86080"/><circle cx="-13" cy="8" r="2.4" fill="#60a8e8"/><circle cx="13" cy="8" r="2.4" fill="#60a8e8"/>'
++'<rect x="-28" y="16" width="56" height="6" rx="2" fill="#e0b850"/></g>'},
+{id:18,name:'花环头饰',svg:'<path d="M104 76 Q128 50 150 46 Q172 50 196 76" stroke="#7ab86a" stroke-width="2.5" fill="none"/>'
++'<circle cx="112" cy="66" r="8" fill="#ffb0c8"/><circle cx="130" cy="46" r="8" fill="#ffe08a"/><circle cx="150" cy="38" r="8" fill="#ffb0c8"/>'
++'<circle cx="170" cy="46" r="8" fill="#b8e0a8"/><circle cx="188" cy="66" r="8" fill="#ffb0c8"/>'
++'<circle cx="112" cy="66" r="3" fill="#fff"/><circle cx="130" cy="46" r="3" fill="#fff"/><circle cx="150" cy="38" r="3" fill="#fff"/>'
++'<circle cx="170" cy="46" r="3" fill="#fff"/><circle cx="188" cy="66" r="3" fill="#fff"/>'},
+{id:19,name:'珍珠发箍',svg:'<path d="M104 74 Q150 30 196 74" stroke="#f0e8dc" stroke-width="3" fill="none"/>'
++'<g fill="#f8f4ec" stroke="#d8d0c0" stroke-width="0.5"><circle cx="112" cy="64" r="3.4"/><circle cx="126" cy="48" r="3.4"/>'
++'<circle cx="150" cy="40" r="3.6"/><circle cx="174" cy="48" r="3.4"/><circle cx="188" cy="64" r="3.4"/></g>'},
+{id:20,name:'黑色礼帽',svg:'<g transform="translate(150,34)">'
++'<ellipse cx="0" cy="18" rx="52" ry="12" fill="#14141c"/>'
++'<rect x="-26" y="-18" width="52" height="36" rx="4" fill="#1e1e28"/>'
++'<rect x="-26" y="8" width="52" height="8" fill="#2a2a38"/>'
++'<ellipse cx="0" cy="-18" rx="26" ry="6" fill="#2a2a38"/>'
++'<rect x="-26" y="6" width="52" height="3" fill="#c8a050"/></g>'}
 ];
 
 /* ========== 分类配置 ========== */
@@ -440,8 +623,8 @@ var CATS = [
 
 var PRESETS = ['#f0a8c4', '#e64545', '#3380ff', '#33cc66', '#ffcc1a', '#8a5ae6', '#ffffff', '#1a1a2a'];
 
-/* 状态：各分类当前穿着的下标；acc=-1 表示未佩戴 */
-var state = { cat: 0, sel: { hair: 0, top: 0, skirt: 0, socks: 0, shoes: 0, acc: -1 } };
+/* 状态：各分类当前穿着的下标；acc 为下标数组（配饰可多件叠加，空数组 = 未佩戴） */
+var state = { cat: 0, sel: { hair: 0, top: 0, skirt: 0, socks: 0, shoes: 0, acc: [] } };
 /* 染色记录：'分类:部件id' -> hex，切换款式后切回仍保留 */
 var tints = {};
 
@@ -458,13 +641,27 @@ function saveState() {
     localStorage.setItem(SAVE_KEY, JSON.stringify({ sel: state.sel, tints: tints }));
   } catch (e) { /* 隐私模式等异常静默忽略 */ }
 }
+/* 配饰多选存档兼容：旧版存的是单个数字（-1 = 未佩戴），新版存下标数组 */
+function normAcc(v) {
+  var out = [], i, n;
+  if (typeof v === 'number') { if (v >= 0 && v < accessories.length) out.push(v); return out; }
+  if (!v || typeof v.length !== 'number') return out;
+  for (i = 0; i < v.length; i++) {
+    n = v[i];
+    if (typeof n === 'number' && n >= 0 && n < accessories.length && out.indexOf(n) < 0) out.push(n);
+  }
+  return out;
+}
 function loadState() {
   try {
     var raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return;
     var d = JSON.parse(raw);
     if (d && d.sel) {
-      for (var k in state.sel) if (typeof d.sel[k] === 'number') state.sel[k] = d.sel[k];
+      for (var k in state.sel) {
+        if (k === 'acc') { state.sel.acc = normAcc(d.sel.acc); continue; }
+        if (typeof d.sel[k] === 'number') state.sel[k] = d.sel[k];
+      }
     }
     if (d && d.tints) tints = d.tints;
   } catch (e) { /* 数据损坏则忽略，用默认值 */ }
@@ -475,7 +672,7 @@ var stage = $('stage');
 var tabsEl = $('tabs'), stylesEl = $('styles'), paletteEl = $('palette');
 var gearEl = $('gearBtn');
 gearEl.onclick = function () { openSettings(); };
-var palTarget = $('palTarget');
+var palTarget = $('palTarget'), styleHintEl = $('styleHint');
 var modal = $('modal'), hexInput = $('hexInput'), keysEl = $('keys'), actionsEl = $('actions'),
     errEl = $('err'), previewSwatch = $('previewSwatch'), hexRow = $('hexRow');
 
@@ -539,21 +736,51 @@ function tintLayer(layerG, hex) {
   }
 }
 
-/* ========== 渲染人物 ========== */
+/* ========== 渲染人物（按图层增量更新，不做整身重绘） ========== */
+var CAT_BY_KEY = {};
+CATS.forEach(function (c) { CAT_BY_KEY[c.key] = c; });
+
+function renderCat(catKey) {
+  var cat = CAT_BY_KEY[catKey];
+  if (!cat) return;
+  var g = $(cat.layer);
+  // 穿着连身款裙子时隐藏上衣图层（上衣图层顺序在裙子之上，不隐藏会盖住裙身）
+  if (cat.key === 'top') {
+    var si = state.sel.skirt;
+    if (si >= 0 && FULL_BODY_SKIRTS[skirts[si].id]) { g.innerHTML = ''; return; }
+  }
+  // 配饰：支持多件叠加。每件单独包一层 <g data-acc>，方便各戴各的颜色
+  if (cat.key === 'acc') {
+    var list = state.sel.acc || [], html = '', ids = [], a, b;
+    for (a = 0; a < list.length; a++) {
+      var ai = cat.data[list[a]];
+      if (!ai) continue;
+      html += '<g data-acc="' + a + '">' + ai.svg + '</g>';
+      ids.push(ai.id);
+    }
+    g.innerHTML = html;
+    var subs = g.childNodes;
+    for (b = 0; b < subs.length; b++) {
+      var sub = subs[b];
+      if (!sub.getAttribute) continue;
+      var di = sub.getAttribute('data-acc');
+      if (di == null) continue;
+      var t2 = tints['acc:' + ids[parseInt(di, 10)]];
+      if (t2) tintLayer(sub, t2);
+    }
+    return;
+  }
+  var idx = state.sel[cat.key];
+  if (idx == null || idx < 0) { g.innerHTML = ''; return; }
+  var item = cat.data[idx];
+  g.innerHTML = item.svg;
+  var t = tints[cat.key + ':' + item.id];
+  if (t) tintLayer(g, t);
+}
+
 function renderChar() {
   $('L-body').innerHTML = BODY_SVG;
-  // 穿着连身款裙子时隐藏上衣图层（上衣图层顺序在裙子之上，不隐藏会盖住裙身）
-  var si = state.sel.skirt;
-  var hideTop = si >= 0 && FULL_BODY_SKIRTS[skirts[si].id];
-  for (var i = 0; i < CATS.length; i++) {
-    var cat = CATS[i], idx = state.sel[cat.key], g = $(cat.layer);
-    if (cat.key === 'top' && hideTop) { g.innerHTML = ''; continue; }
-    if (idx == null || idx < 0) { g.innerHTML = ''; continue; }
-    var item = cat.data[idx];
-    g.innerHTML = item.svg;
-    var t = tints[cat.key + ':' + item.id];
-    if (t) tintLayer(g, t);
-  }
+  for (var i = 0; i < CATS.length; i++) renderCat(CATS[i].key);
 }
 
 /* ========== 缩略图人台 ========== */
@@ -580,31 +807,59 @@ function buildTabs() {
   });
 }
 
+/* 缩略图缓存：'分类|语言' -> 已建好的 DOM 数组。旧机每次按键重建上百个内联 SVG 是卡顿主因 */
+var thumbCache = {};
+
 function buildStyles() {
   stylesEl.innerHTML = ''; styleEls = [];
   stylesEl.scrollTop = 0;
   var cat = CATS[state.cat];
+  var ck = cat.key + '|' + I18N.lang();
+  var els = thumbCache[ck], i;
 
-  // 可卸下分类（配饰）：首格为“无”
-  if (cat.removable) {
-    var none = document.createElement('div');
-    none.className = 'thumb none' + (state.sel[cat.key] < 0 ? ' selected' : '');
-    none.textContent = I18N.t('thumb.noneOf', { cat: I18N.t('cat.' + cat.key) });
-    none.onclick = function () { selectStyle(-1); };
-    stylesEl.appendChild(none);
-    styleEls.push(none);
+  if (els) {
+    for (i = 0; i < els.length; i++) { stylesEl.appendChild(els[i]); styleEls.push(els[i]); }
+    updateStyleSelection();
+    return;
   }
 
-  cat.data.forEach(function (item, i) {
+  els = [];
+  // 可卸下分类（配饰）：首格为「清空配饰」（配饰可多件叠加，这里一次全摘）
+  if (cat.removable) {
+    var none = document.createElement('div');
+    none.className = 'thumb none';
+    none.textContent = I18N.t('thumb.clearAcc');
+    none.onclick = function () { selectStyle(-1); };
+    els.push(none);
+  }
+
+  cat.data.forEach(function (item, idx) {
     var d = document.createElement('div');
-    d.className = 'thumb' + (state.sel[cat.key] === i ? ' selected' : '');
+    d.className = 'thumb';
     d.innerHTML = '<svg viewBox="0 0 300 520" xmlns="http://www.w3.org/2000/svg">'
       + '<rect width="300" height="520" fill="#1e2a4a"/>' + thumbBase() + item.svg + '</svg>'
       + '<div class="tname">' + I18N.itemName(cat.key, item) + '</div>';
-    d.onclick = function () { selectStyle(i); };
-    stylesEl.appendChild(d);
-    styleEls.push(d);
+    d.onclick = function () { selectStyle(idx); };
+    els.push(d);
   });
+
+  thumbCache[ck] = els;
+  for (i = 0; i < els.length; i++) { stylesEl.appendChild(els[i]); styleEls.push(els[i]); }
+  updateStyleSelection();
+}
+
+/* 只同步选中态 class，不碰 DOM 结构 */
+function updateStyleSelection() {
+  var cat = curCat();
+  var accList = cat.removable ? (state.sel.acc || []) : null;
+  for (var i = 0; i < styleEls.length; i++) {
+    var el = styleEls[i];
+    var on = accList
+      ? (i === 0 ? accList.length === 0 : accList.indexOf(i - 1) >= 0)
+      : state.sel[cat.key] === i;
+    if (on) { if (!el.classList.contains('selected')) el.classList.add('selected'); }
+    else if (el.classList.contains('selected')) el.classList.remove('selected');
+  }
 }
 
 function buildPalette() {
@@ -639,16 +894,25 @@ function buildPalette() {
   palEls.push(rand);
 }
 
-/* 随机搭配：每个分类随机抽一件（配饰有概率不戴），并清空上一套的染色 */
+/* 随机搭配：每个分类随机抽一件（配饰随机叠 0~2 件），并清空上一套的染色 */
 function randomOutfit() {
   CATS.forEach(function (cat) {
     var n = cat.data.length;
-    state.sel[cat.key] = (cat.removable && Math.random() < 0.3) ? -1 : Math.floor(Math.random() * n);
+    if (cat.removable) {
+      var picks = Math.floor(Math.random() * 3), arr = [], r;
+      while (arr.length < picks && arr.length < n) {
+        r = Math.floor(Math.random() * n);
+        if (arr.indexOf(r) < 0) arr.push(r);
+      }
+      state.sel[cat.key] = arr;
+    } else {
+      state.sel[cat.key] = Math.floor(Math.random() * n);
+    }
   });
   tints = {};
   renderChar();
   scheduleSave();
-  buildStyles();
+  updateStyleSelection();
   buildMainNav();
   setFocus(palEls[palEls.length - 1]);
 }
@@ -663,34 +927,71 @@ function resetColors() {
 /* ========== 选择逻辑 ========== */
 function curCat() { return CATS[state.cat]; }
 
+/* 款式提示语：配饰分类要多选说明，其它分类保持原文案 */
+function updateStyleHint() {
+  if (!styleHintEl) return;
+  styleHintEl.textContent = I18N.t(curCat().removable ? 'label.styleHintAcc' : 'label.styleHint');
+}
+
 function selectCat(i) {
   state.cat = i;
   buildTabs();
   buildStyles();
   palTarget.textContent = I18N.t('cat.' + CATS[i].key);
+  updateStyleHint();
   buildMainNav();
   setFocus(tabEls[i]);
 }
 
 function selectStyle(i) {
   var cat = curCat();
-  // 可卸下分类：点当前穿着的同款 = 卸下
-  if (cat.removable && state.sel[cat.key] === i) i = -1;
-  state.sel[cat.key] = i;
-  renderChar();
+  if (cat.removable) {
+    // 配饰可叠加：点没戴的 = 戴上；点已戴的 = 摘下；首格「清空配饰」= 全部摘下
+    state.sel.acc = state.sel.acc || [];
+    if (i < 0) {
+      state.sel.acc = [];
+    } else {
+      var p = state.sel.acc.indexOf(i);
+      if (p >= 0) state.sel.acc.splice(p, 1);
+      else state.sel.acc.push(i);
+    }
+  } else {
+    state.sel[cat.key] = i;
+  }
+  renderCat(cat.key);
+  // 裙子可能切换「连身款/半身款」，需要同步上衣图层显隐
+  if (cat.key === 'skirt') renderCat('top');
   scheduleSave();
-  buildStyles();
-  buildMainNav();
+  updateStyleSelection();
   // 焦点停留在原款式格上
   var focusIdx = cat.removable ? (i + 1) : i;
   setFocus(styleEls[Math.max(0, focusIdx)]);
 }
 
+/* 当前佩戴的配饰（配饰可多件叠加，调色等操作要一次作用到全部） */
+function accWorn() {
+  var arr = state.sel.acc || [], out = [];
+  for (var i = 0; i < arr.length; i++) {
+    var it = accessories[arr[i]];
+    if (it) out.push(it);
+  }
+  return out;
+}
+
 function applyPreset(c) {
-  var cat = curCat(), idx = state.sel[cat.key];
+  var cat = curCat();
+  if (cat.removable) {
+    var worn = accWorn();
+    if (!worn.length) return;
+    for (var i = 0; i < worn.length; i++) tints['acc:' + worn[i].id] = c;
+    renderCat('acc');
+    scheduleSave();
+    return;
+  }
+  var idx = state.sel[cat.key];
   if (idx == null || idx < 0) return;
   tints[cat.key + ':' + cat.data[idx].id] = c;
-  renderChar();
+  renderCat(cat.key);
   scheduleSave();
 }
 
@@ -701,12 +1002,48 @@ var COLS = 4;
 
 function link(el, l, r, u, d) { navMap.set(el, { l: l, r: r, u: u, d: d }); }
 
+/* 伪 3D 视差：按「离镜头远近」给不同图层不同位移系数，越靠前的层级（配饰/头发）动得越多。
+ * 只在焦点变化时算一次坐标并写内联 transform，平滑交给 CSS transition，绝不做逐帧计算。 */
+var PAR_LAYERS = [
+  { id: 'P-acc',   k: 3.4 },
+  { id: 'P-hair',  k: 2.6 },
+  { id: 'P-shoes', k: 1.8 },
+  { id: 'P-skirt', k: 1.6 },
+  { id: 'P-socks', k: 1.2 },
+  { id: 'P-top',   k: 1.0 },
+  { id: 'P-body',  k: 0.7 }
+];
+var parEls = null;
+
+function updateParallax(el) {
+  if (!el || !el.getBoundingClientRect || !stage) return;
+  if (!parEls) {
+    parEls = [];
+    for (var i = 0; i < PAR_LAYERS.length; i++) {
+      var g = $(PAR_LAYERS[i].id);
+      if (g) parEls.push({ el: g, k: PAR_LAYERS[i].k });
+    }
+  }
+  var sr = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+  if (!sr.width || !sr.height) return;
+  var nx = ((r.left + r.width / 2) - (sr.left + sr.width / 2)) / (sr.width / 2);
+  var ny = ((r.top + r.height / 2) - (sr.top + sr.height / 2)) / (sr.height / 2);
+  // 反向位移：焦点在右，人物各层往左让一点，形成「看向焦点」的纵深错觉
+  nx = -Math.max(-1, Math.min(1, nx));
+  ny = -Math.max(-1, Math.min(1, ny));
+  for (var j = 0; j < parEls.length; j++) {
+    var p = parEls[j];
+    p.el.style.transform = 'translate(' + (nx * p.k).toFixed(2) + 'px,' + (ny * p.k).toFixed(2) + 'px)';
+  }
+}
+
 function setFocus(el) {
   if (curEl) curEl.classList.remove('focused');
   curEl = el;
   if (el) {
     el.classList.add('focused');
     if (el.parentNode === stylesEl) ensureVisible(el);
+    updateParallax(el);
   }
 }
 
@@ -848,8 +1185,14 @@ function updatePreview() {
 }
 
 function applyColor() {
-  var cat = curCat(), idx = state.sel[cat.key];
-  if (idx == null || idx < 0) {
+  var cat = curCat(), targets;
+  if (cat.removable) {
+    targets = accWorn();
+  } else {
+    var ci = state.sel[cat.key];
+    targets = (ci == null || ci < 0) ? [] : [cat.data[ci]];
+  }
+  if (!targets.length) {
     errEl.style.color = '#ff6b6b';
     errEl.textContent = I18N.t('err.noPart');
     return;
@@ -860,15 +1203,17 @@ function applyColor() {
     errEl.textContent = I18N.t('err.badFormat');
     return;
   }
-  tints[cat.key + ':' + cat.data[idx].id] = '#' + v;
-  renderChar();
+  for (var i = 0; i < targets.length; i++) tints[cat.key + ':' + targets[i].id] = '#' + v;
+  renderCat(cat.key);
   scheduleSave();
   errEl.style.color = '#7bd88f';
-  errEl.textContent = I18N.t('err.applied', {
-    cat: I18N.t('cat.' + cat.key),
-    name: I18N.itemName(cat.key, cat.data[idx]),
-    hex: v
-  });
+  errEl.textContent = targets.length > 1
+    ? I18N.t('err.appliedMany', { n: targets.length, hex: v })
+    : I18N.t('err.applied', {
+        cat: I18N.t('cat.' + cat.key),
+        name: I18N.itemName(cat.key, targets[0]),
+        hex: v
+      });
 }
 
 /* ========== 系统软键盘桥接（已恢复：点击/聚焦输入框弹出系统软键盘输入） ========== */
@@ -1003,11 +1348,11 @@ function buildActionList() {
 
 /* 重置穿搭：全部回到初始造型（默认第一件，配饰不佩戴），并清空染色 */
 function resetOutfit() {
-  state.sel = { hair: 0, top: 0, skirt: 0, socks: 0, shoes: 0, acc: -1 };
+  state.sel = { hair: 0, top: 0, skirt: 0, socks: 0, shoes: 0, acc: [] };
   tints = {};
   renderChar();
   scheduleSave();
-  buildStyles();
+  updateStyleSelection();
   // 设置弹窗打开期间不重建主界面导航，避免弹窗焦点隔离被破坏
   setFocus(actionEls[0]);
 }
@@ -1085,6 +1430,7 @@ function applyLanguage() {
   buildPalette();
   buildModal();
   palTarget.textContent = I18N.t('cat.' + curCat().key);
+  updateStyleHint();
   if (!settingsModal.classList.contains('hidden')) {
     buildLangList();
     buildActionList();
